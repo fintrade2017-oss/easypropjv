@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bilingual Profit Sharing Agreement / 双语利润分享协议</title>
+    <style>
+        /* --- General & Screen Styles --- */
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .document-container {
+            max-width: 1400px;
+            margin: auto;
+            background-color: #fff;
+            padding: 30px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+        }
+        .company-logo {
+            max-width: 150px;
+            max-height: 80px;
+            height: auto;
+        }
+        .header-title {
+            flex-grow: 1;
+            text-align: center;
+        }
+        h1 {
+            font-size: 24px;
+            margin: 0;
+        }
+        h2 {
+            font-size: 20px;
+            color: #0056b3;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        .bilingual-block {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .lang-en, .lang-zh {
+            flex: 1;
+        }
+        .lang-en {
+            padding-right: 10px;
+            border-right: 1px dashed #ddd;
+        }
+        .lang-zh {
+            padding-left: 10px;
+        }
+        .form-input {
+            width: 100%;
+            padding: 5px;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: inherit;
+            background-color: #f9f9f9;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0,123,255,0.5);
+        }
+        .signature-block {
+            margin-top: 50px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+        }
+        .signature {
+            width: 30%;
+            text-align: center;
+            border-top: 1px solid #000;
+            padding-top: 10px;
+        }
+        ul, ol {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .annex {
+            margin-top: 60px;
+            page-break-inside: avoid;
+        }
+        .annex h2 {
+            border-top: 2px solid #eee;
+            padding-top: 20px;
+        }
+        .passport-placeholder {
+            border: 2px dashed #888;
+            padding: 40px;
+            text-align: center;
+            margin-top: 20px;
+            background-color: #f9f9f9;
+        }
+        .readonly-display {
+            background-color: #e9ecef;
+            font-weight: bold;
+        }
+        textarea.form-input {
+            min-height: 80px;
+            resize: vertical;
+        }
+        .product-template {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+        .product-header {
+            background-color: #0056b3;
+            color: white;
+            padding: 8px 15px;
+            margin: -15px -15px 15px -15px;
+            border-radius: 5px 5px 0 0;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .remove-product {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 3px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .remove-product:hover {
+            background-color: #c82333;
+        }
+        .product-count-container {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #e9f7fe;
+            border-radius: 5px;
+        }
+        .product-count-container h3 {
+            margin-top: 0;
+            color: #0056b3;
+        }
+        .product-count-input {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        .product-count-input label {
+            margin-right: 10px;
+            min-width: 200px;
+        }
+        .product-count-input input {
+            width: 80px;
+            margin-right: 10px;
+        }
+        .generate-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .generate-btn:hover {
+            background-color: #0069d9;
+        }
+        .product-select-container {
+            margin-bottom: 10px;
+        }
+        .product-select-container label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .product-other {
+            display: none;
+            margin-top: 5px;
+        }
+        .no-products-message {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8d7da;
+            color: #721c24;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        /* --- Print Styles --- */
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+            .document-container {
+                box-shadow: none;
+                padding: 0;
+                max-width: 100%;
+            }
+            .form-input, textarea {
+                border: none !important;
+                background-color: transparent !important;
+                color: black !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                font-family: 'Times New Roman', 'SimSun', serif !important;
+            }
+            .readonly-display {
+                background-color: transparent !important;
+            }
+            .bilingual-block {
+                page-break-inside: avoid;
+            }
+            .annex {
+                page-break-inside: avoid;
+            }
+            .passport-placeholder {
+                border: 1px solid #ccc;
+                background-color: transparent;
+            }
+            .instructions { display: none; }
+            .product-count-container { display: none; }
+            .remove-product { display: none; }
+            .product-template {
+                border: 1px solid #ccc;
+                page-break-inside: avoid;
+                margin-bottom: 30px;
+            }
+            .product-header {
+                background-color: #f0f0f0;
+                color: black;
+                border-bottom: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="instructions">
+        <p><strong>Instructions:</strong> Fill in all the fields below. The reference number in Annex B will auto-populate. Then, print the document (Ctrl+P or Cmd+P). / <strong>说明：</strong>请填写以下所有字段。附件B中的参考编号将自动填充。然后打印文档（Ctrl+P 或 Cmd+P）。</p>
+        <hr>
+    </div>
+
+    <div class="document-container">
+        <header>
+            <img src="https://z-cdn-media.chatglm.cn/files/f0c20096-35d8-4af3-96d6-25c18cf9bcdd.png?auth_key=1874278074-ebf62d5ce251464c9eb64cd20aad7f2e-0-28bf0d35a75d4ba3bd0a39e50c4dccba" alt="FASTINVEST GROUP LTD. Logo" class="company-logo">
+            
+            <div class="header-title">
+                <h1>PROFIT SHARING AGREEMENT / 利润分享协议</h1>
+                <p><strong>Reference / 协议编号:</strong> <input type="text" class="form-input" id="ref" placeholder="e.g., PSA-2024-001"></p>
+                <p><strong>Effective Date / 生效日期:</strong> <input type="date" class="form-input" id="eff-date"></p>
+            </div>
+        </header>
+
+        <main>
+            <section id="parties">
+                <h2>PARTIES / 合同双方</h2>
+                <div class="bilingual-block">
+                    <div class="lang-en">
+                        <p>This Profit Sharing Agreement (the "Agreement") is entered into as of the Effective Date by and between:</p>
+                        <p><strong>On one hand, Party 1:</strong> <input type="text" class="form-input" id="party1-name" placeholder="Legal Name of Party 1" value="PROPFASTINVEST GROUP LTD.">, a company duly incorporated under the laws of <input type="text" class="form-input" id="party1-country" placeholder="Country of Incorporation" value="UNITED KINGDOM">, with registration number <input type="text" class="form-input" id="party1-reg-num" placeholder="Registration Number" value="13008054">, and having its registered office at <input type="text" class="form-input" id="party1-address" placeholder="Registered Address" value="27 OLD GLOUCESTER STREET, LONDON, WC1N 3AX, UK">. Represented by <input type="text" class="form-input" id="party1-rep-name" placeholder="Name of Representative" value="LARYSA KASTSENKA">, its <input type="text" class="form-input" id="party1-rep-title" placeholder="Title" value="CEO">, holding ID/Passport No. <input type="text" class="form-input" id="party1-rep-id" placeholder="ID/Passport Number" value="MC30963380 (Republic of Belarus)">; and represented by <input type="text" class="form-input" id="party1-coo-name" placeholder="Name of COO" value="YAKIM BECHEV IVANOV">, its <input type="text" class="form-input" id="party1-coo-title" placeholder="Title" value="CHIEF OPERATING OFFICER (COO)">, holding ID/Passport No. <input type="text" class="form-input" id="party1-coo-id" placeholder="ID/Passport Number" value="BULGARIAN PASSPORT (PENDING DELIVERY)">. (hereinafter referred to as "<strong>Party 1</strong> / 甲方").</p>
+                        <p><strong>And on the other hand, Party 2:</strong> <input type="text" class="form-input" id="party2-name" placeholder="Legal Name of Party 2">, a company duly incorporated under the laws of <input type="text" class="form-input" id="party2-country" placeholder="Country of Incorporation">, with registration number <input type="text" class="form-input" id="party2-reg-num" placeholder="Registration Number">, and having its registered office at <input type="text" class="form-input" id="party2-address" placeholder="Registered Address">. Represented by <input type="text" class="form-input" id="party2-rep-name" placeholder="Name of Representative">, its <input type="text" class="form-input" id="party2-rep-title" placeholder="Title">, holding ID/Passport No. <input type="text" class="form-input" id="party2-rep-id" placeholder="ID/Passport Number">. (hereinafter referred to as "<strong>Party 2</strong> / 乙方").</p>
+                        <p>Party 1 and Party 2 are hereinafter referred to individually as a "Party" and collectively as the "Parties".</p>
+                    </div>
+                    <div class="lang-zh">
+                        <p>本利润分享协议（下称"本协议"）由以下双方于生效日期签订：</p>
+                        <p><strong>甲方：</strong> <input type="text" class="form-input" id="party1-name-zh" placeholder="甲方法定名称" value="PROPFASTINVEST GROUP LTD.">，一家根据<input type="text" class="form-input" id="party1-country-zh" placeholder="注册国家" value="英国">法律正式成立的公司，注册号为<input type="text" class="form-input" id="party1-reg-num-zh" placeholder="注册号" value="13008054">，其注册办公地址为<input type="text" class="form-input" id="party1-address-zh" placeholder="注册地址" value="27 OLD GLOUCESTER STREET, LONDON, WC1N 3AX, UK">。由其<input type="text" class="form-input" id="party1-rep-title-zh" placeholder="职务" value="首席执行官"><input type="text" class="form-input" id="party1-rep-name-zh" placeholder="代表姓名" value="LARYSA KASTSENKA">女士代表，其身份证/护照号码为<input type="text" class="form-input" id="party1-rep-id-zh" placeholder="身份证/护照号码" value="MC30963380 (白俄罗斯共和国)">；并由其<input type="text" class="form-input" id="party1-coo-title-zh" placeholder="职务" value="首席运营官 (COO)"><input type="text" class="form-input" id="party1-coo-name-zh" placeholder="代表姓名" value="YAKIM BECHEV IVANOV">先生代表，其身份证/护照号码为<input type="text" class="form-input" id="party1-coo-id-zh" placeholder="身份证/护照号码" value="保加利亚护照（待交付）">。（下称"甲方"）。</p>
+                        <p><strong>乙方：</strong> <input type="text" class="form-input" id="party2-name-zh" placeholder="乙方法定名称">，一家根据<input type="text" class="form-input" id="party2-country-zh" placeholder="注册国家">法律正式成立的公司，注册号为<input type="text" class="form-input" id="party2-reg-num-zh" placeholder="注册号">，其注册办公地址为<input type="text" class="form-input" id="party2-address-zh" placeholder="注册地址">。由其<input type="text" class="form-input" id="party2-rep-title-zh" placeholder="职务"><input type="text" class="form-input" id="party2-rep-name-zh" placeholder="代表姓名">先生/女士代表，其身份证/护照号码为<input type="text" class="form-input" id="party2-rep-id-zh" placeholder="身份证/护照号码">。（下称"乙方"）。</p>
+                        <p>甲方和乙方以下单独称为"一方"，合称为"双方"。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="purpose">
+                <h2>SECTION 1: PURPOSE / 第1条：目的</h2>
+                <div class="bilingual-block">
+                    <div class="lang-en">
+                        <p>The Parties desire to enter into this Agreement for the purpose of jointly engaging in the purchase and sale of petroleum products and other commodities. This Agreement shall be a profit-sharing arrangement and shall not be construed as creating a partnership, joint venture entity, or any other fiduciary relationship.</p>
+                        <p><strong>Party 1's Responsibilities:</strong></p>
+                        <ul>
+                            <li>To identify and source qualified Sellers for petroleum products.</li>
+                            <li>To negotiate mutually acceptable terms with Sellers and End Buyers.</li>
+                            <li>To identify and source qualified End Buyers for the products.</li>
+                        </ul>
+                        <p><strong>Party 2's Responsibilities:</strong></p>
+                        <ul>
+                            <li>To provide Proof of Funds (POF) or a bank-to-bank Ready, Willing, and Able (RWA) confirmation to Sellers or their banks.</li>
+                            <li>To receive financial instruments (SBLC/DLC) from End Buyers and facilitate their transfer to Sellers to formalize transactions.</li>
+                        </ul>
+                    </div>
+                    <div class="lang-zh">
+                        <p>双方希望签订本协议，旨在共同参与石油产品及其他大宗商品的购买和销售。本协议应为一项利润分享安排，不应被解释为建立合伙关系、合资企业实体或任何其他信托关系。</p>
+                        <p><strong>甲方职责：</strong></p>
+                        <ul>
+                            <li>寻找并采购合格的石油产品卖家。</li>
+                            <li>与卖家和最终买家谈判双方均可接受的条款。</li>
+                            <li>寻找并采购合格的产品最终买家。</li>
+                        </ul>
+                        <p><strong>乙方职责：</strong></p>
+                        <ul>
+                            <li>向卖家或其银行提供资金证明（POF）或银行间"准备、愿意且能够"（RWA）的确认函。</li>
+                            <li>接收来自最终买家的金融工具（SBLC/DLC），并促进其转让给卖家以正式确立交易。</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="profits">
+                <h2>SECTION 2: SHARING OF PROFITS / 第2条：利润分享</h2>
+                <div class="bilingual-block">
+                    <div class="lang-en">
+                        <p>The net profit from each transaction, after deducting all associated costs including but not limited to financing, commissions, and taxes, shall be shared equally between the Parties as follows:</p>
+                        <ul>
+                            <li><strong>50%</strong> to Party 1 (甲方).</li>
+                            <li><strong>50%</strong> to Party 2 (乙方).</li>
+                        </ul>
+                        <p>Each Party shall be responsible for its own taxes and expenses incurred in connection with the profit received.</p>
+                    </div>
+                    <div class="lang-zh">
+                        <p>每笔交易的净利润，在扣除所有相关成本（包括但不限于融资、佣金和税费）后，应由双方平均分配，如下所示：</p>
+                        <ul>
+                            <li><strong>50%</strong> 归甲方。</li>
+                            <li><strong>50%</strong> 归乙方。</li>
+                        </ul>
+                        <p>各方应负责其因收到利润而产生的自身税费和开支。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="term">
+                <h2>SECTION 3: TERM AND TERMINATION / 第3条：期限与终止</h2>
+                <div class="bilingual-block">
+                    <div class="lang-en">
+                        <p>This Agreement shall commence on the Effective Date and shall remain in effect for a period of <input type="text" class="form-input" id="term-years" placeholder="e.g., One (1)" style="width: 150px;"> year(s), unless terminated earlier in accordance with its provisions. It shall automatically renew for successive one (1) year periods unless either Party provides written notice of non-renewal at least thirty (30) days prior to the end of the then-current term.</p>
+                        <p>Either Party may terminate this Agreement for any reason by providing thirty (30) days' prior written notice to the other Party. Notwithstanding termination, the Parties shall remain obligated to complete any transactions that were initiated prior to the effective date of termination.</p>
+                    </div>
+                    <div class="lang-zh">
+                        <p>本协议自生效日期起生效，有效期<input type="text" class="form-input" id="term-years-zh" placeholder="例如：壹 (1)" style="width: 150px;">年，除非根据其条款提前终止。除非任何一方在当前任期结束前至少三十（30）天书面通知不续约，否则本协议将自动续期，每次续期一（1）年。</p>
+                        <p>任何一方可因任何原因提前三十（30）天书面通知另一方来终止本协议。尽管协议终止，双方仍有义务完成在终止生效日期之前已启动的任何交易。</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="general">
+                <h2>SECTION 4: GENERAL PROVISIONS / 第4条：一般条款</h2>
+                <div class="bilingual-block">
+                    <div class="lang-en">
+                        <p><strong>Governing Law & Dispute Resolution:</strong> This Agreement shall be governed by and construed in accordance with the laws of <input type="text" class="form-input" id="gov-law" placeholder="e.g., England and Wales">. All disputes arising out of or in connection with this Agreement shall be finally settled under the Rules of Arbitration of the International Chamber of Commerce (ICC) by one or more arbitrators appointed in accordance with said rules. The seat of arbitration shall be <input type="text" class="form-input" id="arb-seat" placeholder="e.g., London, UK">, and the language shall be English.</p>
+                        <p><strong>Confidentiality:</strong> Each Party agrees to maintain the confidentiality of all non-public information received from the other Party. This obligation shall survive the termination of this Agreement for a period of two (2) years.</p>
+                        <p><strong>Notices:</strong> All notices shall be in writing and sent to the addresses first written above or to such other address as a Party may designate by written notice. A notice is deemed effective upon receipt.</p>
+                        <p><strong>Entire Agreement:</strong> This Agreement constitutes the entire understanding between the Parties and supersedes all prior agreements and discussions, whether written or oral.</p>
+                    </div>
+                    <div class="lang-zh">
+                        <p><strong>适用法律与争议解决：</strong> 本协议应受<input type="text" class="form-input" id="gov-law-zh" placeholder="例如：英格兰和威尔士">法律管辖并据其解释。因本协议引起或与本协议相关的所有争议，应最终由国际商会（ICC）根据其仲裁规则，由一名或多名据此规则指定的仲裁员解决。仲裁地点应为<input type="text" class="form-input" id="arb-seat-zh" placeholder="例如：英国伦敦">，仲裁语言应为英文。</p>
+                        <p><strong>保密：</strong> 双方同意对从另一方收到的所有非公开信息予以保密。此义务在本协议终止后应继续有效，为期两（2）年。</p>
+                        <p><strong>通知：</strong> 所有通知均应采用书面形式，发送至上文首次写明的地址或一方可能通过书面通知指定的其他地址。通知在收到时视为生效。</p>
+                        <p><strong>完整协议：</strong> 本协议构成双方之间的全部谅解，并取代所有先前达成的协议和讨论，无论是书面的还是口头的。</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="signatures">
+                <h2>SIGNATURES / 签署</h2>
+                <p style="text-align: center; margin-top: 40px;">IN WITNESS WHEREOF, the Parties have executed this Agreement as of the Effective Date. / 兹证明，双方已于生效日期签署本协议。</p>
+                
+                <div class="signature-block">
+                    <div class="signature">
+                        <p><strong>For Party 1 (CEO) / 甲方代表 (首席执行官):</strong></p>
+                        <p><input type="text" class="form-input" id="party1-name-sig" placeholder="Printed Name of Party 1 Rep" value="LARYSA KASTSENKA"></p>
+                        <br><br>
+                        <p>_____________________________</p>
+                        <p>Signature / 签名</p>
+                        <p><input type="text" class="form-input" id="party1-title-sig" placeholder="Title / 职务" value="CEO"></p>
+                        <p><input type="text" class="form-input" id="party1-date-sig" placeholder="Date / 日期"></p>
+                    </div>
+                    <div class="signature">
+                        <p><strong>For Party 1 (COO) / 甲方代表 (运营官):</strong></p>
+                        <p><input type="text" class="form-input" id="party1-coo-name-sig" placeholder="Printed Name of Party 1 COO" value="YAKIM BECHEV IVANOV"></p>
+                        <br><br>
+                        <p>_____________________________</p>
+                        <p>Signature / 签名</p>
+                        <p><input type="text" class="form-input" id="party1-coo-title-sig" placeholder="Title / 职务" value="COO"></p>
+                        <p><input type="text" class="form-input" id="party1-coo-date-sig" placeholder="Date / 日期"></p>
+                    </div>
+                    <div class="signature">
+                        <p><strong>For Party 2 / 乙方代表：</strong></p>
+                        <p><input type="text" class="form-input" id="party2-name-sig" placeholder="Printed Name of Party 2 Rep"></p>
+                        <br><br>
+                        <p>_____________________________</p>
+                        <p>Signature / 签名</p>
+                        <p><input type="text" class="form-input" id="party2-title-sig" placeholder="Title / 职务"></p>
+                        <p><input type="text" class="form-input" id="party2-date-sig" placeholder="Date / 日期"></p>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="annex">
+                <section id="annex-a">
+                    <h2>ANNEX A: REPRESENTATIVE ID / 附件A：代表身份证明</h2>
+                    <div class="bilingual-block">
+                        <div class="lang-en">
+                            <p>Copies of the ID/Passport for the authorized representatives are attached below.</p>
+                            <div class="passport-placeholder">
+                                <strong>PASSPORT COPY OF PARTY 1 CEO (LARYSA KASTSENKA)</strong>
+                                <p><em>[Attach copy here]</em></p>
+                            </div>
+                            <div class="passport-placeholder">
+                                <strong>PASSPORT COPY OF PARTY 1 COO (YAKIM BECHEV IVANOV)</strong>
+                                <p><em>[Attach copy here]</em></p>
+                            </div>
+                             <div class="passport-placeholder">
+                                <strong>PASSPORT COPY OF PARTY 2 REPRESENTATIVE</strong>
+                                <p><em>[Attach copy here]</em></p>
+                            </div>
+                        </div>
+                        <div class="lang-zh">
+                            <p>授权代表的身份证/护照复印件附后。</p>
+                            <div class="passport-placeholder">
+                                <strong>甲方首席执行官护照复印件 (LARYSA KASTSENKA)</strong>
+                                <p><em>[在此处粘贴复印件]</em></p>
+                            </div>
+                            <div class="passport-placeholder">
+                                <strong>甲方首席运营官护照复印件 (YAKIM BECHEV IVANOV)</strong>
+                                <p><em>[在此处粘贴复印件]</em></p>
+                            </div>
+                             <div class="passport-placeholder">
+                                <strong>乙方代表护照复印件</strong>
+                                <p><em>[在此处粘贴复印件]</em></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="annex-b">
+                    <h2>ANNEX B: SIDE LETTER FOR SPECIFIC TRANSACTION / 附件B：具体交易补充协议</h2>
+                    
+                    <div class="product-count-container">
+                        <h3>Product Selection / 产品选择</h3>
+                        <p>Please indicate how many products you wish to negotiate in this agreement: / 请说明您希望在此协议中谈判的产品数量：</p>
+                        <div class="product-count-input">
+                            <label for="product-count">Number of Products / 产品数量:</label>
+                            <input type="number" id="product-count" class="form-input" min="1" max="10" value="1">
+                            <button class="generate-btn" onclick="generateProductTemplates()">Generate Templates / 生成模板</button>
+                        </div>
+                    </div>
+
+                    <div id="product-templates-container">
+                        <!-- Product templates will be dynamically generated here -->
+                    </div>
+
+                </section>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        // Script to link the main reference number to Annex B
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainRefInput = document.getElementById('ref');
+            
+            // Update on input
+            mainRefInput.addEventListener('input', updateAllAnnexBRefs);
+            
+            // Generate initial product template
+            generateProductTemplates();
+        });
+
+        // Function to update all Annex B reference numbers
+        function updateAllAnnexBRefs() {
+            const mainRefInput = document.getElementById('ref');
+            const refValue = mainRefInput.value;
+            
+            // Update all reference fields in product templates
+            const productTemplates = document.querySelectorAll('.product-template');
+            productTemplates.forEach((template, index) => {
+                const templateIndex = index + 1;
+                const annexBRefEn = template.querySelector(`#annex-b-ref-en-${templateIndex}`);
+                const annexBRefZh = template.querySelector(`#annex-b-ref-zh-${templateIndex}`);
+                
+                if (annexBRefEn) annexBRefEn.value = refValue;
+                if (annexBRefZh) annexBRefZh.value = refValue;
+            });
+        }
+
+        // Function to generate product templates
+        function generateProductTemplates() {
+            const productCount = parseInt(document.getElementById('product-count').value) || 1;
+            const container = document.getElementById('product-templates-container');
+            
+            // Clear existing templates
+            container.innerHTML = '';
+            
+            // Generate templates based on count
+            for (let i = 1; i <= productCount; i++) {
+                const template = createProductTemplate(i);
+                container.appendChild(template);
+            }
+            
+            // Update all reference numbers after generating templates
+            updateAllAnnexBRefs();
+        }
+
+        // Function to create a single product template
+        function createProductTemplate(index) {
+            const templateDiv = document.createElement('div');
+            templateDiv.className = 'product-template';
+            templateDiv.id = `product-template-${index}`;
+            
+            const headerDiv = document.createElement('div');
+            headerDiv.className = 'product-header';
+            headerDiv.innerHTML = `
+                <span>PRODUCT ${index} / 产品 ${index}</span>
+                ${index > 1 ? `<button class="remove-product" onclick="removeProductTemplate(${index})">Remove / 删除</button>` : ''}
+            `;
+            
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'bilingual-block';
+            contentDiv.innerHTML = `
+                <div class="lang-en">
+                    <p>This Side Letter (Annex B) is part of the Profit Sharing Agreement Ref: <input type="text" id="annex-b-ref-en-${index}" class="form-input readonly-display" readonly> dated <input type="date" class="form-input" id="annex-b-date-${index}">, executed by and between <input type="text" class="form-input" id="annex-b-p1-en-${index}" placeholder="Name of Party 1" value="PROPFASTINVEST GROUP LTD."> and <input type="text" class="form-input" id="annex-b-p2-en-${index}" placeholder="Name of Party 2">.</p>
+                    <ol>
+                        <li><strong>Transaction Reference Code:</strong> <input type="text" class="form-input" id="trans-code-en-${index}" placeholder="e.g., TRX-00${index}"></li>
+                        <li><strong>Buyer:</strong> <input type="text" class="form-input" id="buyer-en-${index}" placeholder="Name of the End Buyer"></li>
+                        <li><strong>Supplier:</strong> <input type="text" class="form-input" id="supplier-en-${index}" placeholder="Name of the Supplier">
+                            <ul>
+                                <li>Ref.: <input type="text" class="form-input" id="supplier-ref-en-${index}" placeholder="Supplier's Reference"></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="product-select-container">
+                                <label for="product-select-en-${index}"><strong>Product:</strong></label>
+                                <select class="form-input" id="product-select-en-${index}" onchange="toggleOtherProduct('en', ${index})">
+                                    <option value="">Select a product / 选择产品</option>
+                                    <option value="LNG">LNG (Liquefied Natural Gas)</option>
+                                    <option value="JET A1">JET A1</option>
+                                    <option value="JP54">JP54</option>
+                                    <option value="EN590">EN590</option>
+                                    <option value="UREA">UREA</option>
+                                    <option value="D2">D2 Diesel</option>
+                                    <option value="D6">D6 Fuel Oil</option>
+                                    <option value="MAZUT">MAZUT</option>
+                                    <option value="OTHER">Other / 其他</option>
+                                </select>
+                                <div id="product-other-en-${index}" class="product-other">
+                                    <input type="text" class="form-input" id="product-other-input-en-${index}" placeholder="Please specify / 请指定">
+                                </div>
+                            </div>
+                        </li>
+                        <li><strong>Quantities:</strong> <input type="text" class="form-input" id="quantity-en-${index}" placeholder="e.g., 100,000 Metric Tons"></li>
+                        <li><strong>Other relevant data:</strong><br><textarea class="form-input" id="other-data-en-${index}" placeholder="Enter any other important terms, incoterms, etc."></textarea></li>
+                    </ol>
+                    <p>IN WITNESS WHEREOF, both Parties have executed this Side Letter as of the date written above.</p>
+                    <div class="signature-block">
+                        <div class="signature">
+                            <p><strong>For Party 1 / 甲方代表：</strong></p>
+                            <p>_____________________________</p>
+                        </div>
+                        <div class="signature">
+                            <p><strong>For Party 2 / 乙方代表：</strong></p>
+                            <p>_____________________________</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="lang-zh">
+                    <p>本补充协议（附件B）是协议编号为：<input type="text" id="annex-b-ref-zh-${index}" class="form-input readonly-display" readonly>，日期为<input type="date" class="form-input" id="annex-b-date-zh-${index}">的利润分享协议的一部分，由<input type="text" class="form-input" id="annex-b-p1-zh-${index}" placeholder="甲方名称" value="PROPFASTINVEST GROUP LTD.">和<input type="text" class="form-input" id="annex-b-p2-zh-${index}" placeholder="乙方名称">签订。</p>
+                    <ol>
+                        <li><strong>交易参考编号：</strong> <input type="text" class="form-input" id="trans-code-zh-${index}" placeholder="例如：TRX-00${index}"></li>
+                        <li><strong>买方：</strong> <input type="text" class="form-input" id="buyer-zh-${index}" placeholder="最终买方名称"></li>
+                        <li><strong>卖方：</strong> <input type="text" class="form-input" id="supplier-zh-${index}" placeholder="卖方名称">
+                            <ul>
+                                <li>参考号：<input type="text" class="form-input" id="supplier-ref-zh-${index}" placeholder="卖方参考号"></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="product-select-container">
+                                <label for="product-select-zh-${index}"><strong>产品：</strong></label>
+                                <select class="form-input" id="product-select-zh-${index}" onchange="toggleOtherProduct('zh', ${index})">
+                                    <option value="">选择产品</option>
+                                    <option value="LNG">LNG (液化天然气)</option>
+                                    <option value="JET A1">JET A1</option>
+                                    <option value="JP54">JP54</option>
+                                    <option value="EN590">EN590</option>
+                                    <option value="UREA">UREA (尿素)</option>
+                                    <option value="D2">D2 柴油</option>
+                                    <option value="D6">D6 燃料油</option>
+                                    <option value="MAZUT">MAZUT</option>
+                                    <option value="OTHER">其他</option>
+                                </select>
+                                <div id="product-other-zh-${index}" class="product-other">
+                                    <input type="text" class="form-input" id="product-other-input-zh-${index}" placeholder="请指定产品">
+                                </div>
+                            </div>
+                        </li>
+                        <li><strong>数量：</strong> <input type="text" class="form-input" id="quantity-zh-${index}" placeholder="例如：100,000公吨"></li>
+                        <li><strong>其他相关数据：</strong><br><textarea class="form-input" id="other-data-zh-${index}" placeholder="输入任何其他重要条款、国际贸易术语等"></textarea></li>
+                    </ol>
+                    <p>兹证明，双方已于上述日期签署本补充协议。</p>
+                    <div class="signature-block">
+                        <div class="signature">
+                            <p><strong>For Party 1 / 甲方代表：</strong></p>
+                            <p>_____________________________</p>
+                        </div>
+                        <div class="signature">
+                            <p><strong>For Party 2 / 乙方代表：</strong></p>
+                            <p>_____________________________</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            templateDiv.appendChild(headerDiv);
+            templateDiv.appendChild(contentDiv);
+            
+            return templateDiv;
+        }
+
+        // Function to remove a product template
+        function removeProductTemplate(index) {
+            const template = document.getElementById(`product-template-${index}`);
+            if (template) {
+                template.remove();
+                
+                // Update product count
+                const remainingTemplates = document.querySelectorAll('.product-template').length;
+                document.getElementById('product-count').value = remainingTemplates;
+                
+                // Re-index remaining templates
+                reindexProductTemplates();
+            }
+        }
+
+        // Function to re-index product templates after removal
+        function reindexProductTemplates() {
+            const templates = document.querySelectorAll('.product-template');
+            const container = document.getElementById('product-templates-container');
+            
+            // Clear container
+            container.innerHTML = '';
+            
+            // Re-add templates with new indices
+            templates.forEach((template, index) => {
+                const newIndex = index + 1;
+                const newTemplate = createProductTemplate(newIndex);
+                
+                // Copy values from old template to new template
+                const oldInputs = template.querySelectorAll('input, select, textarea');
+                const newInputs = newTemplate.querySelectorAll('input, select, textarea');
+                
+                oldInputs.forEach((input, i) => {
+                    if (newInputs[i]) {
+                        newInputs[i].value = input.value;
+                    }
+                });
+                
+                container.appendChild(newTemplate);
+            });
+            
+            // Update all reference numbers
+            updateAllAnnexBRefs();
+        }
+
+        // Function to toggle the "Other" product input field
+        function toggleOtherProduct(language, index) {
+            const select = document.getElementById(`product-select-${language}-${index}`);
+            const otherDiv = document.getElementById(`product-other-${language}-${index}`);
+            
+            if (select.value === 'OTHER') {
+                otherDiv.style.display = 'block';
+            } else {
+                otherDiv.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
